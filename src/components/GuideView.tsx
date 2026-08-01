@@ -12,7 +12,9 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   Copy,
-  ChevronRight
+  ChevronRight,
+  Globe,
+  ExternalLink
 } from 'lucide-react';
 
 export const GuideView: React.FC = () => {
@@ -35,7 +37,8 @@ export const GuideView: React.FC = () => {
     { id: 'alerts', title: '7. Alertes de Trésorerie', icon: Bell },
     { id: 'design', title: '8. Design & Mise en Forme', icon: Palette },
     { id: 'example', title: '9. Exemple de Saisie Pas à Pas', icon: FileSpreadsheet },
-    { id: 'checklist', title: '10. Checklist Validation Terrain', icon: CheckSquare }
+    { id: 'checklist', title: '10. Checklist Validation Terrain', icon: CheckSquare },
+    { id: 'vercel', title: '11. Hébergement Automatique Vercel', icon: Globe }
   ];
 
   return (
@@ -304,8 +307,63 @@ export const GuideView: React.FC = () => {
           </div>
         )}
 
+        {/* 11. Vercel Deployment Guide */}
+        {activeSection === 'vercel' && (
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 border-b pb-3">
+              <Globe className="w-5 h-5 text-emerald-600" />
+              11. Hébergement Automatique sur Vercel
+            </h2>
+
+            <div className="p-4 bg-slate-900 text-white rounded-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-emerald-400 text-sm">Fichier vercel.json Déjà Configuré</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                  Prêt pour Production
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Ce projet contient à sa racine le fichier de configuration officiel <code className="text-emerald-400 font-mono">vercel.json</code>. Il informe automatiquement les serveurs Vercel d exécuter le build Vite React et de router les requêtes SPA vers <code className="text-emerald-400 font-mono">index.html</code>.
+              </p>
+            </div>
+
+            <div className="space-y-3 text-xs text-slate-700">
+              <h3 className="font-bold text-slate-900 text-sm">Étapes simplifiées pour mettre votre application en ligne :</h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                  <div className="font-bold text-slate-900 text-xs">1. Exporter vers GitHub</div>
+                  <p className="text-[11px] text-slate-600">Utilisez le menu Paramètres pour exporter ce projet vers votre compte GitHub.</p>
+                </div>
+
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                  <div className="font-bold text-slate-900 text-xs">2. Connecter Vercel</div>
+                  <p className="text-[11px] text-slate-600">Connectez-vous sur <a href="https://vercel.com/new" target="_blank" rel="noreferrer" className="text-emerald-600 font-bold underline">Vercel.com</a> et importez le dépôt GitHub.</p>
+                </div>
+
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                  <div className="font-bold text-slate-900 text-xs">3. Déploiement en 1 Clic</div>
+                  <p className="text-[11px] text-slate-600">Cliquez sur "Deploy". Votre URL publique sécurisée HTTPS sera générée automatiquement !</p>
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-end">
+                <a
+                  href="https://vercel.com/new"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-xs transition-all"
+                >
+                  Ouvrir Vercel et Déployer
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Other Sections Placeholder or Fallback */}
-        {!['concept', 'structure', 'columns', 'formulas', 'rules', 'checklist'].includes(activeSection) && (
+        {!['concept', 'structure', 'columns', 'formulas', 'rules', 'checklist', 'vercel'].includes(activeSection) && (
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs text-xs space-y-3">
             <h2 className="text-base font-bold text-slate-900">Module de documentation : {sections.find(s => s.id === activeSection)?.title}</h2>
             <p className="text-slate-600">
