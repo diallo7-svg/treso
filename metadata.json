@@ -1,0 +1,6 @@
+{
+  "name": "Gestion de Trésorerie Simplifiée",
+  "description": "Modèle et application interactive de suivi de trésorerie multi-comptes (Mobile Money, Banque, Caisse), prévisionnel et alertes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
