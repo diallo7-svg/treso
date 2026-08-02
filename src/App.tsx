@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Account, Transaction, CashAlert } from './types';
 import { INITIAL_ACCOUNTS, INITIAL_TRANSACTIONS } from './data/mockData';
 import { RECOMMENDED_CATEGORIES } from './data/categories';
@@ -269,6 +270,9 @@ export default function App() {
         categories={RECOMMENDED_CATEGORIES}
         currency={currency}
       />
+
+      {/* Vercel Speed Insights */}
+      <SpeedInsights />
 
       {/* Export Modal */}
       <ExportModal
