@@ -13,13 +13,19 @@ import { GuideView } from './components/GuideView';
 import { TransactionModal } from './components/TransactionModal';
 import { ExportModal } from './components/ExportModal';
 import { ChecklistModal } from './components/ChecklistModal';
+import { ReceiptModal } from './components/ReceiptModal';
 
 export default function App() {
   // Navigation
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [currency, setCurrency] = useState<string>('XOF');
 
-  // Persistence in LocalStorage
+  // Modals
+  const [isTransactionModalOpen, setIsTransactionModalOpen] = useState(false);
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isChecklistModalOpen, setIsChecklistModalOpen] = useState(false);
+  const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
+  const [selectedAccountId, setSelectedAccountId] = useState<string>('');
   const [accounts, setAccounts] = useState<Account[]>(() => {
     const saved = localStorage.getItem('treso_accounts');
     return saved ? JSON.parse(saved) : INITIAL_ACCOUNTS;
@@ -47,12 +53,6 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('treso_resolved_alerts', JSON.stringify(resolvedAlertIds));
   }, [resolvedAlertIds]);
-
-  // Modals
-  const [isTransactionModalOpen, setIsTransactionModalOpen] = useState(false);
-  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
-  const [isChecklistModalOpen, setIsChecklistModalOpen] = useState(false);
-  const [selectedAccountId, setSelectedAccountId] = useState<string>('');
 
   // Dynamically calculate account balances from initial balances + transactions
   const calculatedAccounts = useMemo(() => {
@@ -168,6 +168,7 @@ export default function App() {
         onNewTransaction={() => setIsTransactionModalOpen(true)}
         onOpenExport={() => setIsExportModalOpen(true)}
         onOpenChecklist={() => setIsChecklistModalOpen(true)}
+        onOpenReceipt={() => setIsReceiptModalOpen(true)}
       />
 
       {/* Main App Canvas */}
@@ -282,6 +283,30 @@ export default function App() {
       <ChecklistModal
         isOpen={isChecklistModalOpen}
         onClose={() => setIsChecklistModalOpen(false)}
+      />
+
+      {/* Official Receipt & Invoice Modal */}
+      <ReceiptModal
+        isOpen={isReceiptModalOpen}
+        onClose={() => setIsReceiptModalOpen(false)}
+        currency={currency}
+        onAddTransaction={(tx) => {
+          handleSaveTransaction({
+            date: tx.date,
+            accountId: tx.accountId,
+            type: 'ENCAISSEMENT',
+            category: tx.category,
+            subcategory: 'Vente directe licence/service',
+            entityName: 'Client Reçu Officiel',
+            description: tx.description,
+            amount: tx.amount,
+            paymentMethod: 'Wave',
+            reference: `REC-${Date.now().toString().slice(-6)}`,
+            status: 'REALISE',
+            hasReceipt: true,
+            receiptNote: tx.notes
+          });
+        }}
       />
     </div>
   );

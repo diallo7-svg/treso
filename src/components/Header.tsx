@@ -9,7 +9,8 @@ import {
   PlusCircle,
   Download,
   AlertTriangle,
-  CheckSquare
+  CheckSquare,
+  FileCheck
 } from 'lucide-react';
 import { formatCurrency } from '../lib/cashFlowEngine';
 import { CashAlert } from '../types';
@@ -24,6 +25,7 @@ interface HeaderProps {
   onNewTransaction: () => void;
   onOpenExport: () => void;
   onOpenChecklist: () => void;
+  onOpenReceipt: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -35,7 +37,8 @@ export const Header: React.FC<HeaderProps> = ({
   alerts,
   onNewTransaction,
   onOpenExport,
-  onOpenChecklist
+  onOpenChecklist,
+  onOpenReceipt
 }) => {
   const unresolvedAlertsCount = alerts.filter(a => !a.resolved).length;
   const highSeverityAlerts = alerts.filter(a => !a.resolved && a.severity === 'HIGH');
@@ -113,6 +116,15 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <PlusCircle className="w-4 h-4" />
               Saisie Opération
+            </button>
+
+            <button
+              onClick={onOpenReceipt}
+              className="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+              title="Générer une facture / reçu d'encaissement"
+            >
+              <FileCheck className="w-4 h-4 text-emerald-400" />
+              <span>Générer Reçu "Payé"</span>
             </button>
 
             <button
